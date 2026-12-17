@@ -1,0 +1,72 @@
+Serves in models: 222 (zones 1, 5, 6); servers: {'P35': 42, 'P15': 35, 'P9': 34, 'P4': 33, 'P73': 32, 'P16': 21, 'P21': 16, 'Other': 9}
+
+OVERLAP BETWEEN PREDICTORS (Cramer's V; 1 = one fully determines the other)
+  serve type vs server: 0.90
+  zone vs server:       0.33
+  zone vs serve type:   0.17
+  Serve type and server overlap almost completely, so they are not entered in the same model.
+
+MODEL COMPARISON (each model also tested against the null)
+                   parameters  log_lik      AIC  LR_chi2_vs_null      p  pseudo_R2    AUC
+model                                                                                    
+zone                        3 -150.049  306.098            4.118  0.128      0.014  0.573
+zone + serve type           5 -148.823  307.647            6.570  0.160      0.022  0.599
+zone + server              10 -147.543  315.086            9.130  0.425      0.030  0.622
+
+Adding serve type to zone: LR chi-square = 2.45, df = 2, p = 0.294
+                     odds_ratio  ci_low  ci_high      p
+Intercept                 0.537   0.351    0.823  0.004
+target_zone = 1           2.062   1.041    4.086  0.038
+target_zone = 5           1.562   0.817    2.988  0.178
+serve_type = Float        0.922   0.442    1.923  0.829
+serve_type = Hybrid       1.890   0.820    4.357  0.135
+
+ASSUMPTION CHECKS: zone + serve type
+  events per predictor parameter: 24.2 (97 events, 4 parameters; about 10 or more is the usual guide)
+  influence: max Cook's distance = 0.024 (serve 86); 2 serves above 4/n, 0 above 1
+  goodness of fit: Pearson chi-square = 3.26, df = 4, p = 0.516 (9 covariate patterns, 4 with expected count below 5)
+  independence: lag-1 residual correlation between consecutive serves = -0.007 (p = 0.916)
+  linearity of the logit: not applicable (all predictors are categorical)
+
+Adding server to zone: LR chi-square = 5.01, df = 7, p = 0.659
+                 odds_ratio  ci_low  ci_high      p
+Intercept             0.552   0.266    1.147  0.111
+target_zone = 1       2.340   1.133    4.834  0.022
+target_zone = 5       1.503   0.762    2.966  0.240
+server = Other        1.575   0.361    6.869  0.545
+server = P15          1.004   0.400    2.518  0.994
+server = P16          0.832   0.278    2.486  0.742
+server = P21          0.369   0.098    1.392  0.141
+server = P4           0.908   0.351    2.349  0.843
+server = P73          1.351   0.520    3.509  0.537
+server = P9           1.373   0.531    3.549  0.513
+
+ASSUMPTION CHECKS: zone + server
+  events per predictor parameter: 10.8 (97 events, 9 parameters; about 10 or more is the usual guide)
+  influence: max Cook's distance = 0.033 (serve 99); 8 serves above 4/n, 0 above 1
+  goodness of fit: Pearson chi-square = 14.83, df = 14, p = 0.390 (24 covariate patterns, 17 with expected count below 5)
+  independence: lag-1 residual correlation between consecutive serves = -0.016 (p = 0.819)
+  linearity of the logit: not applicable (all predictors are categorical)
+
+SERVER CLUSTERS (k-means on each server's reception-quality mix)
+  servers with at least 15 serves: 7
+  silhouette by k: k=2: 0.29, k=3: 0.33, k=4: 0.29  -> using k = 3
+  agreement with Ward hierarchical clustering (adjusted Rand index): 1.00
+
+           Excellent  Good  Poor  No Reception  cluster  serves  bp_rate
+player_no                                                               
+16              0.52  0.24  0.05          0.19        1      21     0.38
+21              0.44  0.25  0.00          0.31        1      16     0.25
+73              0.27  0.55  0.09          0.09        2      33     0.45
+4               0.45  0.33  0.18          0.03        2      33     0.45
+15              0.31  0.19  0.25          0.25        3      36     0.44
+9               0.06  0.23  0.29          0.43        3      35     0.46
+35              0.24  0.29  0.17          0.31        3      42     0.45
+
+  cluster summary (pooled serves):
+         servers  serves  bp_rate  Excellent  Good  Poor  No Reception
+cluster                                                               
+1              2      37     0.32       0.49  0.24  0.03          0.24
+2              2      66     0.45       0.36  0.44  0.14          0.06
+3              3     113     0.45       0.20  0.24  0.23          0.33
+  Exploratory only: very few servers, and the 'No Reception' share mixes aces with errors.
