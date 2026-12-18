@@ -1,5 +1,3 @@
-# vnl-poland-serve-analysis
-An analysis of Poland's volleyball serves during the 2025 VNL
 # Poland serve analysis, 2025 VNL Finals
 
 A personal statistics project analysing 225 Poland serves across three matches at the 2025 Volleyball Nations League Finals (Japan, Brazil, Italy). It uses Excel, SQL Server, Python and SAS to ask what influences whether a serve leads to a break point (Poland wins the rally) or a side-out (the receiving team wins it).
@@ -44,7 +42,7 @@ Both accept a path to the workbook as an argument. `serve_model.py` imports from
 
 **SQL Server.** Create a database, set the file path in the `BULK INSERT` statement to the location of `serves_clean.csv`, and run `serve_queries.sql`. The results should match the report (225 serves, 98 break points, 43.6%). I ran this on SQL Server Express.
 
-**SAS.** Upload `serves_clean.csv` and `serve_analysis.sas` to SAS Studio, set the `datafile` path in the first step, and run. Status: written to mirror the Python models, not yet run.
+**SAS.** Upload `serves_clean.csv` and `serve_analysis.sas` to SAS Studio, set the `datafile` path in the first step, and run. Status: run in SAS Studio (SAS OnDemand for Academics); the odds ratios and model fit statistics match the Python results.
 
 ## Limitations
 
