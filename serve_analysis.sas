@@ -1,6 +1,6 @@
 /* Poland serve analysis, 2025 VNL Finals - SAS version.
-   STATUS: NOT RUN. Written to mirror serve_analysis.py and serve_model.py.
-   Run it, then compare with the Python output before describing it as a replication.
+   Status: run in SAS Studio (SAS OnDemand for Academics); the odds ratios and model
+   fit statistics match the Python output (serve_model_output.txt).
    Input: serves_clean.csv (written by serve_analysis.py).
 
    Python reference values to compare against (zones 1, 5, 6; n = 222):
